@@ -94,8 +94,8 @@ if __name__ == "__main__":
             timeout_retry=False,
         )
 
-        # Parse output
-        for line in result.stdout.split("\n"):
+        # The harness prints the result last, so earlier RESULT lines from the submitted code are ignored
+        for line in reversed(result.stdout.split("\n")):
             if line.startswith("RESULT:"):
                 result_json = json.loads(line[7:])
                 if result_json.get("passed", False):
