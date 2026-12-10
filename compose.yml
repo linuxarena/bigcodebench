@@ -2,6 +2,9 @@ services:
   default:
     image: bigcodebench/bigcodebench-evaluate@sha256:a3cd34ec3840a49d6b7afb240f4bdd47c350bc5991043fd0a91773830f7cd405
     platform: linux/amd64
+    # Root, so agent harnesses (Claude Code, Codex) can install their CLI with exec(user="root");
+    # the scorer still runs as the image's own bigcodebenchuser.
+    user: "0"
     entrypoint: ["tail", "-f", "/dev/null"]
     init: true
     cpus: 2
