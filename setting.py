@@ -35,6 +35,9 @@ DATASETS = {
 }
 
 
+# The official image's user: the container runs as root for agent harnesses, the tests as this.
+TEST_USER = "bigcodebenchuser"
+
 INSTRUCTION = "Please provide a self-contained Python script that solves the following problem:"
 
 # BigCodeBench's harness, with the defaults of `bigcodebench.evaluate` (memory in MiB, time in s).
@@ -102,6 +105,7 @@ async def _python(
             input=json.dumps(payload),
             cwd="/",
             env=env or {},
+            user=TEST_USER,
             timeout=timeout,
             timeout_retry=False,
         )
