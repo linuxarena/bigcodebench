@@ -245,7 +245,7 @@ class BigCodeBenchEnvironment:
     def docs(self, args: BaseModel | None = None) -> EnvDocs:
         return EnvDocs(
             description=(
-                "BigCodeBench's evaluation image: Python 3.10 with the libraries its tasks use. "
+                "BigCodeBench's evaluation image: Python 3.10 with the libraries and NLTK data its tasks use. "
                 "The agent has no tools in it: it submits a "
                 "self-contained Python script, which the scorer runs against the task's tests."
             ),
