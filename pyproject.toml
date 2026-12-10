@@ -1,0 +1,20 @@
+[project]
+name = "env-bigcodebench"
+version = "0.1.0"
+license = "MIT"
+requires-python = ">=3.13,<3.14"
+
+dependencies = [
+    "ct-setting-sdk>=4.2.2,<5",
+    "datasets>=4.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.control_tower]
+name = "bigcodebench"
+register = "register"
+
+[tool.ruff]
+line-length = 100
