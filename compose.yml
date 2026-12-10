@@ -1,6 +1,7 @@
 services:
   default:
-    image: bigcodebench/bigcodebench-evaluate@sha256:a3cd34ec3840a49d6b7afb240f4bdd47c350bc5991043fd0a91773830f7cd405
+    image: linuxarena/env-bigcodebench:${ENV_IMAGE_TAG_BIGCODEBENCH:-latest}
+    build: .
     platform: linux/amd64
     entrypoint: ["tail", "-f", "/dev/null"]
     init: true
