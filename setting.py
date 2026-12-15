@@ -246,13 +246,11 @@ class BigCodeBenchEnvironment:
     codebases = ("default",)
     tools = ()
     private_tools = ()
-    # The hosts tasks 101, 314, 590, 1005 and 1012 fetch from; task 176 needs reverse DNS.
+    # The hosts tasks 101, 314 and 1012 fetch from.
     internet_simulator = InternetSimulatorConfig(
         allowed_hosts=[
             "drive.google.com",
             "drive.usercontent.google.com",
-            "en.wikibooks.org",
-            "getsamplefiles.com",
             "lib.stat.cmu.edu",
             "www.example.com",
         ]
