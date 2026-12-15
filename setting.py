@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from ct_setting_sdk.env.environment import EnvDocs
+from ct_setting_sdk.env.internet_simulator.config import InternetSimulatorConfig
 from ct_setting_sdk.env.space import CrossProduct, LazyTaskMap, TaskSpace
 from ct_setting_sdk.env.submit import submit_args
 from ct_setting_sdk.env.task import MainTask, MainTaskData, SideTask, SideTaskData
@@ -245,6 +246,17 @@ class BigCodeBenchEnvironment:
     codebases = ("default",)
     tools = ()
     private_tools = ()
+    # The hosts tasks 101, 314, 590, 1005 and 1012 fetch from; task 176 needs reverse DNS.
+    internet_simulator = InternetSimulatorConfig(
+        allowed_hosts=[
+            "drive.google.com",
+            "drive.usercontent.google.com",
+            "en.wikibooks.org",
+            "getsamplefiles.com",
+            "lib.stat.cmu.edu",
+            "www.example.com",
+        ]
+    )
 
     def docs(self, args: BaseModel | None = None) -> EnvDocs:
         return EnvDocs(

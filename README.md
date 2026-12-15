@@ -18,7 +18,7 @@ ct run eval -e bigcodebench/bigcodebench -ea subset=hard -ea split=instruct --al
 
 - **NLTK data.** Control Tower's sandboxes have no internet by default, so the image (`Dockerfile`) adds the NLTK and TextBlob data that 17 tasks would otherwise download at run time.
 - **User and curl.** The container runs as root and has `curl`, so agent harnesses such as Claude Code and Codex can install and reach their tools; the tests still run as the official image's `bigcodebenchuser`.
-- **Network.** 6 tasks (101, 176, 314, 590, 1005, 1012) fetch URLs or resolve hostnames; run them with `--internet`, or their reference solutions fail their own tests.
+- **Network.** 5 tasks (101, 314, 590, 1005, 1012) fetch from real hosts, which the setting lists in `allowed_hosts`, so they pass without `--internet`; task 176 looks up hostnames by reverse DNS, so run it with `--internet`, or its reference solution fails its own tests.
 - **Prompt.** The task description is BigCodeBench's chat prompt without "in a markdown code block", since the code is recorded with a tool.
 - **Time limit.** Each task's tests get BigCodeBench's default of 240 seconds, with no per-task limit from timing the reference solution.
 
